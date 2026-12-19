@@ -46,3 +46,18 @@ html[dir="rtl"] body{text-align:right}html[dir="rtl"] .flags{direction:ltr}html[
 .article-body .nm-inline-citation { display:inline; vertical-align:baseline; white-space:nowrap; font:inherit; line-height:inherit; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:inherit; }
 .article-body .nm-inline-citation a { display:inline; text-decoration:none; color:var(--cyan); padding:0; margin:0; border:0; }
 .article-body .nm-inline-citation a:hover { text-decoration:underline; }
+
+
+/* NeuralMath 2027: unobtrusive project support and author profile. */
+.nm-support{margin-top:1.35rem;padding:1rem 1.15rem;border-left:2px solid rgba(110,231,242,.4);background:rgba(110,231,242,.028);border-radius:0 9px 9px 0;max-width:860px}
+.nm-support p{margin:.1rem 0 .45rem;color:var(--muted);font-size:.95rem;line-height:1.65}
+.nm-support a{color:var(--cyan);font-size:.93rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(110,231,242,.35)}
+.nm-support a:hover{text-decoration:underline}
+.nm-author-profile{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:1.65rem;align-items:start;margin:1.2rem 0 0;max-width:860px}
+.nm-author-profile img{display:block;width:100%;height:auto;max-height:225px;object-fit:cover;border-radius:11px;border:1px solid var(--line)}
+.nm-author-profile .nm-author-role{margin:.15rem 0 .85rem;color:var(--cyan);font-weight:500;font-size:.94rem}
+.nm-author-profile p{color:var(--muted);line-height:1.65;font-size:.97rem;margin:.5rem 0}
+.nm-author-profile h3{margin:0;font-size:1.12rem;color:var(--ink)}
+.nm-author-profile a{color:var(--cyan)}
+html[dir="rtl"] .nm-support{border-left:0;border-right:2px solid rgba(110,231,242,.4);border-radius:9px 0 0 9px}
+@media(max-width:520px){.nm-author-profile{grid-template-columns:96px minmax(0,1fr);gap:1rem}.nm-author-profile img{max-height:150px}}

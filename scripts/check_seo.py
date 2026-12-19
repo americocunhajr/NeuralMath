@@ -8,9 +8,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path("docs")
 DOMAIN = "https://neuralmath.org"
-DATE = "2026-10-07"
+DATE = "2027"
 CODES = "ar bn cs de el en es fa fr hi hu id it ja ko nl pl pt ro ru sv tr uk ur vi zh".split()
-MODIFIED = {code: "2026-11-14" for code in CODES}
+MODIFIED = {code: "2026-12-19" for code in CODES}
 SITEMAP_MODIFIED = MODIFIED
 KEY = "9b83762f5d4f4b36a7e2147c8d6a31e1"
 LANG = {code: code for code in CODES}
@@ -75,6 +75,11 @@ def check_page(code):
     assert "noindex" not in source[:source.index("</head>")].lower(), path
     page = Page()
     page.feed(source)
+    assert '@article{CunhaJr2027PMO-NN,' in source, path
+    assert 'patreon.com/americocunhajr' in source, path
+    assert 'class="nm-author-profile"' in source, path
+    assert 'NeuralMath · Americo Cunha Jr · 2027' in source, path
+    assert page.one("citation_publication_date") == "2027", path
     assert page.html_lang == LANG[code], path
     assert page.one("robots") == "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", path
 
