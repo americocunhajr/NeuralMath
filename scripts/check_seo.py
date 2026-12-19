@@ -77,6 +77,7 @@ def check_page(code):
     page.feed(source)
     assert '@article{CunhaJr2027PMO-NN,' in source, path
     assert sum(a.get("href") == "https://www.patreon.com/c/americocunhajr/membership" for a in page.anchors) == 1, path
+    assert sum(a.get("href") == "https://ko-fi.com/americocunhajr" for a in page.anchors) == 1, path
     assert all(a.get("href") != "https://www.patreon.com/americocunhajr" for a in page.anchors), path
     assert 'class="nm-author-profile"' in source, path
     assert 'NeuralMath · Americo Cunha Jr · 2027' in source, path

@@ -51,6 +51,8 @@ html[dir="rtl"] body{text-align:right}html[dir="rtl"] .flags{direction:ltr}html[
 /* NeuralMath 2027: unobtrusive project support and author profile. */
 .nm-support{margin-top:1.35rem;padding:1rem 1.15rem;border-left:2px solid rgba(110,231,242,.4);background:rgba(110,231,242,.028);border-radius:0 9px 9px 0;max-width:860px}
 .nm-support p{margin:.1rem 0 .45rem;color:var(--muted);font-size:.95rem;line-height:1.65}
+.nm-support-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.4rem}
+.nm-support-links a{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .nm-support a{color:var(--cyan);font-size:.93rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(110,231,242,.35)}
 .nm-support a:hover{text-decoration:underline}
 .nm-author-profile{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:1.65rem;align-items:start;margin:1.2rem 0 0;max-width:860px}
