@@ -37,11 +37,11 @@
 <p>本稿では，単純な分類問題を通して人工ニューラルネットワークを数学的に導入する。線形分類器から人工ニューロンの概念を自然に導き，続いて重み，バイアス，活性化関数，および複数のニューロンを小さなネットワークへ組み合わせる方法を説明する。学習については，損失関数，導関数，勾配降下法，逆伝播を用いて導入する。最後にモデルを Python で直接実装し，数式とアルゴリズムの対応を明示する。本稿の目的は，解析幾何，線形代数，微積分で馴染みのある考え方が，ニューラルネットワークの基本的な仕組みを理解するための親しみやすい基礎になることを示すことである。</p>
 <div class="resource-bar"><a href="../pdf/NeuralMath_JA.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/americocunhajr/NeuralMath" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://colab.research.google.com/github/americocunhajr/NeuralMath/blob/main/ColabCodes/NeuralMath_Colab_JA.ipynb" target="_blank" rel="noopener noreferrer">Google Colab</a></div>
 </div>
-<div class="citation citation-detail"><h2>この資料を引用するには？</h2><p class="paper-title">Cunha Jr ., A. <em>A anatomia matemática de uma rede neural</em>. <em>Professor de Matemática Online (PMO)</em>, 2027.</p><pre><code>@article{CunhaJr2027PMO-NN,
-  author = {Cunha Jr, Americo},
-  title  = {A anatomia matemática de uma rede neural},
-  note   = {Professor de Matemática Online (PMO)},
-  year   = {2027}
+<div class="citation citation-detail"><h2>この資料を引用するには？</h2><p class="paper-title">Cunha Jr ., A. <em>A anatomia matemática de uma rede neural</em>. <em>Professor de Matemática Online (PMO)</em>, 2027.</p><pre class="nm-bibtex" dir="ltr"><code><span class="nm-bibtex-type">@article</span>{<span class="nm-bibtex-key">CunhaJr2027PMO-NN</span>,
+  <span class="nm-bibtex-field">author</span> = {<span class="nm-bibtex-value">Cunha Jr, Americo</span>},
+  <span class="nm-bibtex-field">title</span>  = {<span class="nm-bibtex-value">A anatomia matemática de uma rede neural</span>},
+  <span class="nm-bibtex-field">note</span>   = {<span class="nm-bibtex-value">Professor de Matemática Online (PMO)</span>},
+  <span class="nm-bibtex-field">year</span>   = {<span class="nm-bibtex-number">2027</span>}
 }</code></pre></div>
 <nav aria-label="目次" class="toc"><h2>目次</h2><ol><li><a href="#コンピュータはいつ学習できるのか" target="_blank" rel="noopener noreferrer">コンピュータはいつ学習できるのか？</a></li><li><a href="#問題を数学的に表現する" target="_blank" rel="noopener noreferrer">問題を数学的に表現する</a></li><li><a href="#分類器としての直線" target="_blank" rel="noopener noreferrer">分類器としての直線</a></li><li><a href="#人工ニューロン" target="_blank" rel="noopener noreferrer">人工ニューロン</a></li><li><a href="#なぜ活性化関数が必要なのか" target="_blank" rel="noopener noreferrer">なぜ活性化関数が必要なのか？</a></li><li><a href="#小さなニューラルネットワークを構成する" target="_blank" rel="noopener noreferrer">小さなニューラルネットワークを構成する</a></li><li><a href="#ニューラルネットワークはどのように学習するのか" target="_blank" rel="noopener noreferrer">ニューラルネットワークはどのように学習するのか？</a></li><li><a href="#数学から-python-へ" target="_blank" rel="noopener noreferrer">数学から Python へ</a></li><li><a href="#appendix-synthetic-data" target="_blank" rel="noopener noreferrer">合成データ集合の構成</a></li></ol></nav>
 <div class="article-body"><section class="article-section" id="コンピュータはいつ学習できるのか"><span class="section-no">01</span><h2>コンピュータはいつ学習できるのか？</h2>

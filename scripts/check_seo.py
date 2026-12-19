@@ -1,8 +1,10 @@
 """Validate the published technical SEO contract without changing content."""
 
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import re
 import xml.etree.ElementTree as ET
 
 
@@ -75,7 +77,12 @@ def check_page(code):
     assert "noindex" not in source[:source.index("</head>")].lower(), path
     page = Page()
     page.feed(source)
-    assert '@article{CunhaJr2027PMO-NN,' in source, path
+    bibtex_blocks = re.findall(r'<pre class="nm-bibtex" dir="ltr"><code>(.*?)</code></pre>', source, re.DOTALL)
+    assert len(bibtex_blocks) == 1, path
+    bibtex = bibtex_blocks[0]
+    assert unescape(re.sub(r"</?span\b[^>]*>", "", bibtex)) == "@article{CunhaJr2027PMO-NN,\n  author = {Cunha Jr, Americo},\n  title  = {A anatomia matemática de uma rede neural},\n  note   = {Professor de Matemática Online (PMO)},\n  year   = {2027}\n}", path
+    for token in ("type", "key", "field", "value", "number"):
+        assert f'class="nm-bibtex-{token}"' in bibtex, (path, token)
     assert sum(a.get("href") == "https://www.patreon.com/c/americocunhajr/membership" for a in page.anchors) == 1, path
     assert sum(a.get("href") == "https://ko-fi.com/americocunhajr" for a in page.anchors) == 1, path
     assert all(a.get("href") != "https://www.patreon.com/americocunhajr" for a in page.anchors), path

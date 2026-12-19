@@ -37,11 +37,11 @@
 <p>本文通过一个简单的分类问题，对人工神经网络作数学层面的入门介绍。线性分类器自然地引出人工神经元的概念；随后我们讨论权重、偏置、激活函数，以及如何把多个神经元组合成一个小型网络。训练过程通过损失函数、导数、梯度下降和反向传播来说明。最后，我们直接用 Python 实现该模型，使方程与算法之间的对应关系清晰可见。本文的目标是说明：解析几何、线性代数和微积分中的熟悉概念，可以为理解神经网络的基本机制提供一个易于进入的数学基础。</p>
 <div class="resource-bar"><a href="../pdf/NeuralMath_ZH.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/americocunhajr/NeuralMath" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://colab.research.google.com/github/americocunhajr/NeuralMath/blob/main/ColabCodes/NeuralMath_Colab_ZH.ipynb" target="_blank" rel="noopener noreferrer">Google Colab</a></div>
 </div>
-<div class="citation citation-detail"><h2>如何引用本材料？</h2><p class="paper-title">Cunha Jr ., A. <em>A anatomia matemática de uma rede neural</em>. <em>Professor de Matemática Online (PMO)</em>, 2027.</p><pre><code>@article{CunhaJr2027PMO-NN,
-  author = {Cunha Jr, Americo},
-  title  = {A anatomia matemática de uma rede neural},
-  note   = {Professor de Matemática Online (PMO)},
-  year   = {2027}
+<div class="citation citation-detail"><h2>如何引用本材料？</h2><p class="paper-title">Cunha Jr ., A. <em>A anatomia matemática de uma rede neural</em>. <em>Professor de Matemática Online (PMO)</em>, 2027.</p><pre class="nm-bibtex" dir="ltr"><code><span class="nm-bibtex-type">@article</span>{<span class="nm-bibtex-key">CunhaJr2027PMO-NN</span>,
+  <span class="nm-bibtex-field">author</span> = {<span class="nm-bibtex-value">Cunha Jr, Americo</span>},
+  <span class="nm-bibtex-field">title</span>  = {<span class="nm-bibtex-value">A anatomia matemática de uma rede neural</span>},
+  <span class="nm-bibtex-field">note</span>   = {<span class="nm-bibtex-value">Professor de Matemática Online (PMO)</span>},
+  <span class="nm-bibtex-field">year</span>   = {<span class="nm-bibtex-number">2027</span>}
 }</code></pre></div>
 <nav aria-label="目录" class="toc"><h2>目录</h2><ol><li><a href="#计算机何时能够学习" target="_blank" rel="noopener noreferrer">计算机何时能够学习？</a></li><li><a href="#问题的数学表示" target="_blank" rel="noopener noreferrer">问题的数学表示</a></li><li><a href="#用一条直线进行分类" target="_blank" rel="noopener noreferrer">用一条直线进行分类</a></li><li><a href="#人工神经元" target="_blank" rel="noopener noreferrer">人工神经元</a></li><li><a href="#为什么需要激活函数" target="_blank" rel="noopener noreferrer">为什么需要激活函数？</a></li><li><a href="#构建一个小型神经网络" target="_blank" rel="noopener noreferrer">构建一个小型神经网络</a></li><li><a href="#神经网络如何学习" target="_blank" rel="noopener noreferrer">神经网络如何学习？</a></li><li><a href="#从数学到-python" target="_blank" rel="noopener noreferrer">从数学到 Python</a></li><li><a href="#appendix-synthetic-data" target="_blank" rel="noopener noreferrer">合成数据集的构造</a></li></ol></nav>
 <div class="article-body"><section class="article-section" id="计算机何时能够学习"><span class="section-no">01</span><h2>计算机何时能够学习？</h2>
