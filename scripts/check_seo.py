@@ -85,6 +85,10 @@ def check_page(code):
         assert f'class="nm-bibtex-{token}"' in bibtex, (path, token)
     python_blocks = re.findall(r'<pre\b[^>]*\bclass="nm-python-code"[^>]*>\s*<code\b[^>]*>(.*?)</code>\s*</pre>', source, re.DOTALL)
     assert len(python_blocks) == 10, path
+    python_style = re.findall(r'<style id="nm-python-colors">(.*?)</style>', source, re.DOTALL)
+    assert len(python_style) == 1, path
+    for token in ("keyword", "function", "string", "number", "comment", "builtin", "namespace", "constant", "operator"):
+        assert re.search(rf"pre\.nm-python-code code span\.nm-py-{token}\{{color:#[0-9a-fA-F]{{6}}!important\}}", python_style[0]), (path, token)
     for block in python_blocks:
         assert 'class="nm-py-' in block, path
         python_text = unescape(re.sub(r'</?span\b[^>]*>', "", block))
