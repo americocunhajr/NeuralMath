@@ -23,18 +23,18 @@ Never display the raw long notebook path as resource-card copy. The card may lin
 
 Every language must cite the same original Portuguese pedagogical text:
 
-Americo Cunha Jr. “A anatomia matemática de uma rede neural.” Manuscript submitted to Professor de Matemática Online (PMO), 2026.
+Cunha Jr., A. “A anatomia matemática de uma rede neural.” Professor de Matemática Online (PMO), 2027.
 
 ```bibtex
-@unpublished{cunha2026anatomia,
-  author = {Cunha Jr, Americo},
-  title  = {A anatomia matemática de uma rede neural},
-  note   = {Manuscript submitted to Professor de Matemática Online (PMO)},
-  year   = {2026}
+@article{CunhaJr2027PMO-NN,
+  author  = {Cunha Jr, Americo},
+  title   = {A anatomia matemática de uma rede neural},
+  journal = {Professor de Matemática Online (PMO)},
+  year    = {2027}
 }
 ```
 
-State that the bibliographic entry will be updated after publication and that readers should cite the pedagogical text rather than the website.
+Readers should cite the original pedagogical text rather than the website. Add volume, issue, pages, and the journal DOI when available.
 
 ## Validation
 

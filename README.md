@@ -22,18 +22,18 @@ article figures integrated into the website.
 
 Please cite the original pedagogical text in Portuguese rather than the website or a translation.
 
-> Americo Cunha Jr. “A anatomia matemática de uma rede neural.” Manuscript submitted to Professor de Matemática Online (PMO), 2026.
+> Cunha Jr., A. “A anatomia matemática de uma rede neural.” Professor de Matemática Online (PMO), 2027.
 
 ```bibtex
-@unpublished{cunha2026anatomia,
-  author = {Cunha Jr, Americo},
-  title  = {A anatomia matemática de uma rede neural},
-  note   = {Manuscript submitted to Professor de Matemática Online (PMO)},
-  year   = {2026}
+@article{CunhaJr2027PMO-NN,
+  author  = {Cunha Jr, Americo},
+  title   = {A anatomia matemática de uma rede neural},
+  journal = {Professor de Matemática Online (PMO)},
+  year    = {2027}
 }
 ```
 
-The bibliographic entry will be updated with volume, pages and DOI after publication.
+Volume, issue, pages, and the journal DOI will be included when available.
 
 
 ---
@@ -150,7 +150,7 @@ NeuralMath/
     └── assets/               # CSS, figures, code and site assets
 ```
 
-The 26 draft PDF editions are stored in `docs/pdf/` and served directly from **https://neuralmath.org/pdf/**. Each language page links to its corresponding `NeuralMath_<CODE>.pdf` file.
+The 26 final PDF editions are stored in `docs/pdf/` and served directly from **https://neuralmath.org/pdf/**. Each language page links to its corresponding `NeuralMath_<CODE>.pdf` file.
 
 The `docs/` directory is published directly by GitHub Pages at
 **https://neuralmath.org**; no frontend build step is required.
@@ -311,7 +311,7 @@ also welcome.
 
 ## Multilingual web edition
 
-NeuralMath.org now provides the full pedagogical exposition, locally hosted draft PDF edition, Figures 1–7, and a language-specific Google Colab notebook in **26 languages**. The Portuguese original remains the bibliographic text cited by every page.
+NeuralMath.org now provides the full pedagogical exposition, locally hosted final PDF edition, Figures 1–7, and a language-specific Google Colab notebook in **26 languages**. The Portuguese original remains the bibliographic text cited by every page.
 
 - 🇧🇷 **Português** — `/pt/`
 - 🇬🇧 **English** — `/`

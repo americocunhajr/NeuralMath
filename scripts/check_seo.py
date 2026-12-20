@@ -12,7 +12,7 @@ ROOT = Path("docs")
 DOMAIN = "https://neuralmath.org"
 DATE = "2027"
 CODES = "ar bn cs de el en es fa fr hi hu id it ja ko nl pl pt ro ru sv tr uk ur vi zh".split()
-MODIFIED = {code: "2026-12-19" for code in CODES}
+MODIFIED = {code: "2026-12-20" for code in CODES}
 SITEMAP_MODIFIED = MODIFIED
 KEY = "9b83762f5d4f4b36a7e2147c8d6a31e1"
 LANG = {code: code for code in CODES}
@@ -80,7 +80,8 @@ def check_page(code):
     bibtex_blocks = re.findall(r'<pre class="nm-bibtex" dir="ltr"><code>(.*?)</code></pre>', source, re.DOTALL)
     assert len(bibtex_blocks) == 1, path
     bibtex = bibtex_blocks[0]
-    assert unescape(re.sub(r"</?span\b[^>]*>", "", bibtex)) == "@article{CunhaJr2027PMO-NN,\n  author = {Cunha Jr, Americo},\n  title  = {A anatomia matemática de uma rede neural},\n  note   = {Professor de Matemática Online (PMO)},\n  year   = {2027}\n}", path
+    assert unescape(re.sub(r"</?span\b[^>]*>", "", bibtex)) == "@article{CunhaJr2027PMO-NN,\n  author  = {Cunha Jr, Americo},\n  title   = {A anatomia matemática de uma rede neural},\n  journal = {Professor de Matemática Online (PMO)},\n  year    = {2027}\n}", path
+    assert 'Cunha Jr., A. <em>A anatomia matemática de uma rede neural</em>. <em>Professor de Matemática Online (PMO)</em>, 2027.' in source, path
     for token in ("type", "key", "field", "value", "number"):
         assert f'class="nm-bibtex-{token}"' in bibtex, (path, token)
     python_blocks = re.findall(r'<pre\b[^>]*\bclass="nm-python-code"[^>]*>\s*<code\b[^>]*>(.*?)</code>\s*</pre>', source, re.DOTALL)

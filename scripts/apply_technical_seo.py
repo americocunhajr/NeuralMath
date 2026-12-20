@@ -3,7 +3,8 @@ import html
 import json
 import re
 
-DATE = "2026-10-07"
+DATE = "2027"
+MODIFIED = "2026-12-20"
 INDEXNOW_KEY = "9b83762f5d4f4b36a7e2147c8d6a31e1"
 
 LANGUAGES = [
@@ -53,7 +54,7 @@ for code, bcp47, filename, canonical in LANGUAGES:
     headline = html.unescape(title.split("—", 1)[1].strip() if "—" in title else title.strip())
     description = html.unescape(re.search(r'<meta content="([^"]*)" name="description"/>', source, flags=re.S).group(1))
     pdf_url = re.search(r'<meta name="citation_pdf_url" content="([^"]*)"/>', source).group(1)
-    image = f"https://neuralmath.org/assets/img/{code}/Fig07.png"
+    image = f"https://neuralmath.org/assets/img/{code}/Fig08.png" if code == "pt" else f"https://neuralmath.org/assets/img/{code}/Fig07.png"
 
     person = {
         "@type": "Person",
@@ -74,7 +75,7 @@ for code, bcp47, filename, canonical in LANGUAGES:
         "inLanguage": bcp47,
         "image": image,
         "datePublished": DATE,
-        "dateModified": DATE,
+        "dateModified": MODIFIED,
         "author": {"@id": PERSON_ID},
         "publisher": {"@id": PERSON_ID},
         "isAccessibleForFree": True,
@@ -106,7 +107,7 @@ for code, bcp47, filename, canonical in LANGUAGES:
 <meta property="og:image" content="{image}"/>
 <meta property="og:image:alt" content="{esc(headline)}"/>
 <meta property="article:published_time" content="{DATE}"/>
-<meta property="article:modified_time" content="{DATE}"/>
+<meta property="article:modified_time" content="{MODIFIED}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="{esc(headline)}"/>
 <meta name="twitter:description" content="{esc(description)}"/>
@@ -125,7 +126,7 @@ sitemap = [
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
 ]
 for _, _, _, canonical in LANGUAGES:
-    sitemap.append(f"  <url><loc>{canonical}</loc><lastmod>{DATE}</lastmod></url>")
+    sitemap.append(f"  <url><loc>{canonical}</loc><lastmod>{MODIFIED}</lastmod></url>")
 sitemap.append("</urlset>")
 Path("docs/sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
 Path(f"docs/{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
