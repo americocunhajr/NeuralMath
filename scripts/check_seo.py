@@ -83,6 +83,14 @@ def check_page(code):
     assert unescape(re.sub(r"</?span\b[^>]*>", "", bibtex)) == "@article{CunhaJr2027PMO-NN,\n  author = {Cunha Jr, Americo},\n  title  = {A anatomia matemática de uma rede neural},\n  note   = {Professor de Matemática Online (PMO)},\n  year   = {2027}\n}", path
     for token in ("type", "key", "field", "value", "number"):
         assert f'class="nm-bibtex-{token}"' in bibtex, (path, token)
+    python_blocks = re.findall(r'<pre\b[^>]*\bclass="nm-python-code"[^>]*>\s*<code\b[^>]*>(.*?)</code>\s*</pre>', source, re.DOTALL)
+    assert len(python_blocks) == 10, path
+    for block in python_blocks:
+        assert 'class="nm-py-' in block, path
+        python_text = unescape(re.sub(r'</?span\b[^>]*>', "", block))
+        compile(python_text, str(path), "exec")
+    for token in ("keyword", "function", "comment", "string", "number"):
+        assert any(f'class="nm-py-{token}"' in block for block in python_blocks), (path, token)
     assert sum(a.get("href") == "https://www.patreon.com/c/americocunhajr/membership" for a in page.anchors) == 1, path
     assert sum(a.get("href") == "https://ko-fi.com/americocunhajr" for a in page.anchors) == 1, path
     assert all(a.get("href") != "https://www.patreon.com/americocunhajr" for a in page.anchors), path

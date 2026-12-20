@@ -42,6 +42,17 @@ html[dir="rtl"] body{text-align:right}html[dir="rtl"] .flags{direction:ltr}html[
   ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
 .article-body pre.nm-python-code code { display: block; background: transparent; border: 0;
   color: inherit; padding: 0; white-space: inherit; font: inherit; }
+/* Python syntax highlighting generated from lexical tokens; no client-side dependencies. */
+.article-body pre.nm-python-code{direction:ltr;text-align:left;}
+.nm-python-code .nm-py-keyword{color:#c4a7ff}
+.nm-python-code .nm-py-function{color:#80d8ff}
+.nm-python-code .nm-py-string{color:#a7e3ae}
+.nm-python-code .nm-py-number{color:#ffc98b}
+.nm-python-code .nm-py-comment{color:#a0b0c5}
+.nm-python-code .nm-py-builtin{color:#f4b8e4}
+.nm-python-code .nm-py-namespace{color:#f4df98}
+.nm-python-code .nm-py-constant{color:#ffc98b}
+.nm-python-code .nm-py-operator{color:#e8b7e6}
 .nm-numbered-equation { display: block; overflow-x: auto; max-width: 100%; }
 .nm-bib-label { font-weight: 600; margin-right: .2em; }
 @media(max-width: 600px) {

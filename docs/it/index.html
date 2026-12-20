@@ -831,211 +831,211 @@ Python</h3>
 funzione e secondo la sequenza di esecuzione. I dieci blocchi
 consecutivi costituiscono il file <code>neural_network.py</code>,
 disponibile anche come materiale supplementare.</p>
-<section class="nm-code-block" id="cod:ambiente"><p class="nm-code-heading">01 — Preparazione dell’ambiente</p><pre class="nm-python-code" dir="ltr"><code>"""Esempio didattico: classificazione della frutta con rete 2-12-1.
+<section class="nm-code-block" id="cod:ambiente"><p class="nm-code-heading">01 — Preparazione dell’ambiente</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-string">"""Esempio didattico: classificazione della frutta con rete 2-12-1.
 Dipendenze: numpy e matplotlib. Avvio: python neural_network.py.
-"""
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
+"""</span>
+<span class="nm-py-keyword">import</span> <span class="nm-py-namespace">numpy</span> <span class="nm-py-keyword">as</span> <span class="nm-py-namespace">np</span>
+<span class="nm-py-keyword">import</span> <span class="nm-py-namespace">matplotlib.pyplot</span> <span class="nm-py-keyword">as</span> <span class="nm-py-namespace">plt</span>
+<span class="nm-py-keyword">from</span> <span class="nm-py-namespace">matplotlib.lines</span> <span class="nm-py-keyword">import</span> Line2D
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:relu"><p class="nm-code-heading">02 — Attivazione ReLU</p><pre class="nm-python-code" dir="ltr"><code>def relu(s):
-    """Attivazione dello strato nascosto: ReLU(s) = max(0,s)."""
-    return np.maximum(0, s)
+<section class="nm-code-block" id="cod:relu"><p class="nm-code-heading">02 — Attivazione ReLU</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">relu</span>(s):
+    <span class="nm-py-string">"""Attivazione dello strato nascosto: ReLU(s) = max(0,s)."""</span>
+    <span class="nm-py-keyword">return</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">maximum</span>(<span class="nm-py-number">0</span>, s)
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:relu_derivada"><p class="nm-code-heading">03 — Derivata computazionale della ReLU</p><pre class="nm-python-code" dir="ltr"><code>def relu_derivative(s):
-    # ReLU non è differenziabile in s=0: la derivata numerica è posta pari a 0.
-    # La convenzione definisce solo il passo di retropropagazione in quel punto.
-    return (s &gt; 0).astype(float)
+<section class="nm-code-block" id="cod:relu_derivada"><p class="nm-code-heading">03 — Derivata computazionale della ReLU</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">relu_derivative</span>(s):
+    <span class="nm-py-comment"># ReLU non è differenziabile in s=0: la derivata numerica è posta pari a 0.</span>
+    <span class="nm-py-comment"># La convenzione definisce solo il passo di retropropagazione in quel punto.</span>
+    <span class="nm-py-keyword">return</span> (s <span class="nm-py-operator">&gt;</span> <span class="nm-py-number">0</span>)<span class="nm-py-operator">.</span><span class="nm-py-function">astype</span>(<span class="nm-py-builtin">float</span>)
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:sigmoid"><p class="nm-code-heading">04 — Attivazione sigmoide</p><pre class="nm-python-code" dir="ltr"><code>def sigmoid(s):
-    """Attivazione di uscita, con valori tra 0 e 1."""
-    return 1 / (1 + np.exp(-s))
+<section class="nm-code-block" id="cod:sigmoid"><p class="nm-code-heading">04 — Attivazione sigmoide</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">sigmoid</span>(s):
+    <span class="nm-py-string">"""Attivazione di uscita, con valori tra 0 e 1."""</span>
+    <span class="nm-py-keyword">return</span> <span class="nm-py-number">1</span> <span class="nm-py-operator">/</span> (<span class="nm-py-number">1</span> <span class="nm-py-operator">+</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">exp</span>(<span class="nm-py-operator">-</span>s))
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:curva"><p class="nm-code-heading">05 — Curva ausiliaria per generare i dati</p><pre class="nm-python-code" dir="ltr"><code>def reference_curve(m):
-    # Curva artificiale (cm): offset, rilievo gaussiano e salita logistica.
-    # Le costanti costruiscono una curva di riferimento non lineare;
-    # non sono misure sperimentali né parametri adattati.
-    return (6.68 + 0.74*np.exp(-((m-155)/20)**2)
-            + 1.50/(1 + np.exp(-(m-202)/5)))
+<section class="nm-code-block" id="cod:curva"><p class="nm-code-heading">05 — Curva ausiliaria per generare i dati</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">reference_curve</span>(m):
+    <span class="nm-py-comment"># Curva artificiale (cm): offset, rilievo gaussiano e salita logistica.</span>
+    <span class="nm-py-comment"># Le costanti costruiscono una curva di riferimento non lineare;</span>
+    <span class="nm-py-comment"># non sono misure sperimentali né parametri adattati.</span>
+    <span class="nm-py-keyword">return</span> (<span class="nm-py-number">6.68</span> <span class="nm-py-operator">+</span> <span class="nm-py-number">0.74</span><span class="nm-py-operator">*</span>np<span class="nm-py-operator">.</span><span class="nm-py-function">exp</span>(<span class="nm-py-operator">-</span>((m<span class="nm-py-operator">-</span><span class="nm-py-number">155</span>)<span class="nm-py-operator">/</span><span class="nm-py-number">20</span>)<span class="nm-py-operator">**</span><span class="nm-py-number">2</span>)
+            <span class="nm-py-operator">+</span> <span class="nm-py-number">1.50</span><span class="nm-py-operator">/</span>(<span class="nm-py-number">1</span> <span class="nm-py-operator">+</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">exp</span>(<span class="nm-py-operator">-</span>(m<span class="nm-py-operator">-</span><span class="nm-py-number">202</span>)<span class="nm-py-operator">/</span><span class="nm-py-number">5</span>)))
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:dados"><p class="nm-code-heading">06 — Dati sintetici di addestramento e test illustrativi</p><pre class="nm-python-code" dir="ltr"><code>def construct_data():
-    # 16 masse in ciascuna delle quattro fasce: a1, a2, l1, l2.
-    masses_1 = np.linspace(118, 212, 16)
-    # Piccoli scostamenti deterministici evitano masse identiche.
-    masses_2 = masses_1 + np.array([
-        1.2, -1.1, 0.8, -1.3, 1.0, -0.8, 1.1, -1.0,
-        1.3, -0.9, 0.9, -1.2, 1.0, -1.0, 0.8, -0.7
+<section class="nm-code-block" id="cod:dados"><p class="nm-code-heading">06 — Dati sintetici di addestramento e test illustrativi</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">construct_data</span>():
+    <span class="nm-py-comment"># 16 masse in ciascuna delle quattro fasce: a1, a2, l1, l2.</span>
+    masses_1 <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">linspace</span>(<span class="nm-py-number">118</span>, <span class="nm-py-number">212</span>, <span class="nm-py-number">16</span>)
+    <span class="nm-py-comment"># Piccoli scostamenti deterministici evitano masse identiche.</span>
+    masses_2 <span class="nm-py-operator">=</span> masses_1 <span class="nm-py-operator">+</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">array</span>([
+        <span class="nm-py-number">1.2</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">1.1</span>, <span class="nm-py-number">0.8</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">1.3</span>, <span class="nm-py-number">1.0</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">0.8</span>, <span class="nm-py-number">1.1</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">1.0</span>,
+        <span class="nm-py-number">1.3</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">0.9</span>, <span class="nm-py-number">0.9</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">1.2</span>, <span class="nm-py-number">1.0</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">1.0</span>, <span class="nm-py-number">0.8</span>, <span class="nm-py-operator">-</span><span class="nm-py-number">0.7</span>
     ])
-    k = np.arange(16)
+    k <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">arange</span>(<span class="nm-py-number">16</span>)
 
-    # Mele: due fasce sopra la curva, con piccole variazioni in cm.
-    a1 = np.column_stack([
+    <span class="nm-py-comment"># Mele: due fasce sopra la curva, con piccole variazioni in cm.</span>
+    a1 <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">column_stack</span>([
         masses_1,
-        reference_curve(masses_1) + 0.22 + 0.05*np.sin(0.8*k)
+        <span class="nm-py-function">reference_curve</span>(masses_1) <span class="nm-py-operator">+</span> <span class="nm-py-number">0.22</span> <span class="nm-py-operator">+</span> <span class="nm-py-number">0.05</span><span class="nm-py-operator">*</span>np<span class="nm-py-operator">.</span><span class="nm-py-function">sin</span>(<span class="nm-py-number">0.8</span><span class="nm-py-operator">*</span>k)
     ])
-    a2 = np.column_stack([
+    a2 <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">column_stack</span>([
         masses_2,
-        reference_curve(masses_2) + 0.58 + 0.06*np.cos(0.45*k)
+        <span class="nm-py-function">reference_curve</span>(masses_2) <span class="nm-py-operator">+</span> <span class="nm-py-number">0.58</span> <span class="nm-py-operator">+</span> <span class="nm-py-number">0.06</span><span class="nm-py-operator">*</span>np<span class="nm-py-operator">.</span><span class="nm-py-function">cos</span>(<span class="nm-py-number">0.45</span><span class="nm-py-operator">*</span>k)
     ])
 
-    # Arance: due fasce sotto la curva di riferimento.
-    l1 = np.column_stack([
+    <span class="nm-py-comment"># Arance: due fasce sotto la curva di riferimento.</span>
+    l1 <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">column_stack</span>([
         masses_1,
-        reference_curve(masses_1) - (0.22 + 0.04*np.cos(0.7*k))
+        <span class="nm-py-function">reference_curve</span>(masses_1) <span class="nm-py-operator">-</span> (<span class="nm-py-number">0.22</span> <span class="nm-py-operator">+</span> <span class="nm-py-number">0.04</span><span class="nm-py-operator">*</span>np<span class="nm-py-operator">.</span><span class="nm-py-function">cos</span>(<span class="nm-py-number">0.7</span><span class="nm-py-operator">*</span>k))
     ])
-    l2 = np.column_stack([
+    l2 <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">column_stack</span>([
         masses_2,
-        reference_curve(masses_2) - (0.55 + 0.05*np.sin(0.5*k))
+        <span class="nm-py-function">reference_curve</span>(masses_2) <span class="nm-py-operator">-</span> (<span class="nm-py-number">0.55</span> <span class="nm-py-operator">+</span> <span class="nm-py-number">0.05</span><span class="nm-py-operator">*</span>np<span class="nm-py-operator">.</span><span class="nm-py-function">sin</span>(<span class="nm-py-number">0.5</span><span class="nm-py-operator">*</span>k))
     ])
 
-    X_train = np.vstack([a1, a2, l1, l2])
-    y_train = np.array([1.0]*32 + [0.0]*32)
+    X_train <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">vstack</span>([a1, a2, l1, l2])
+    y_train <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">array</span>([<span class="nm-py-number">1.0</span>]<span class="nm-py-operator">*</span><span class="nm-py-number">32</span> <span class="nm-py-operator">+</span> [<span class="nm-py-number">0.0</span>]<span class="nm-py-operator">*</span><span class="nm-py-number">32</span>)
 
-    # Otto esempi illustrativi, non un test statistico esteso.
-    X_test = np.array([
-        [121.0, 7.20], [135.0, 7.45],
-        [152.0, 7.75], [171.0, 7.32],
-        [121.0, 6.28], [152.0, 6.86],
-        [189.0, 6.48], [208.0, 7.55]
+    <span class="nm-py-comment"># Otto esempi illustrativi, non un test statistico esteso.</span>
+    X_test <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">array</span>([
+        [<span class="nm-py-number">121.0</span>, <span class="nm-py-number">7.20</span>], [<span class="nm-py-number">135.0</span>, <span class="nm-py-number">7.45</span>],
+        [<span class="nm-py-number">152.0</span>, <span class="nm-py-number">7.75</span>], [<span class="nm-py-number">171.0</span>, <span class="nm-py-number">7.32</span>],
+        [<span class="nm-py-number">121.0</span>, <span class="nm-py-number">6.28</span>], [<span class="nm-py-number">152.0</span>, <span class="nm-py-number">6.86</span>],
+        [<span class="nm-py-number">189.0</span>, <span class="nm-py-number">6.48</span>], [<span class="nm-py-number">208.0</span>, <span class="nm-py-number">7.55</span>]
     ])
-    y_test = np.array([1, 1, 1, 1, 0, 0, 0, 0], dtype=float)
-    return X_train, y_train, X_test, y_test
+    y_test <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">array</span>([<span class="nm-py-number">1</span>, <span class="nm-py-number">1</span>, <span class="nm-py-number">1</span>, <span class="nm-py-number">1</span>, <span class="nm-py-number">0</span>, <span class="nm-py-number">0</span>, <span class="nm-py-number">0</span>, <span class="nm-py-number">0</span>], dtype<span class="nm-py-operator">=</span><span class="nm-py-builtin">float</span>)
+    <span class="nm-py-keyword">return</span> X_train, y_train, X_test, y_test
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:previsao"><p class="nm-code-heading">07 — Predizioni della propagazione in avanti</p><pre class="nm-python-code" dir="ltr"><code>def predict(X, mean, std, W1, b1, W2, b2):
-    # x_j^* = (x_j - mu_j)/sigma_j, usando le statistiche dei dati di addestramento.
-    Xn = (X - mean) / std
-    # Passo in avanti in notazione matriciale (una riga per frutto).
-    h = relu(Xn @ W1.T + b1)
-    return sigmoid(h @ W2 + b2)
+<section class="nm-code-block" id="cod:previsao"><p class="nm-code-heading">07 — Predizioni della propagazione in avanti</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">predict</span>(X, mean, std, W1, b1, W2, b2):
+    <span class="nm-py-comment"># x_j^* = (x_j - mu_j)/sigma_j, usando le statistiche dei dati di addestramento.</span>
+    Xn <span class="nm-py-operator">=</span> (X <span class="nm-py-operator">-</span> mean) <span class="nm-py-operator">/</span> std
+    <span class="nm-py-comment"># Passo in avanti in notazione matriciale (una riga per frutto).</span>
+    h <span class="nm-py-operator">=</span> <span class="nm-py-function">relu</span>(Xn <span class="nm-py-operator">@</span> W1<span class="nm-py-operator">.</span>T <span class="nm-py-operator">+</span> b1)
+    <span class="nm-py-keyword">return</span> <span class="nm-py-function">sigmoid</span>(h <span class="nm-py-operator">@</span> W2 <span class="nm-py-operator">+</span> b2)
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:treinamento"><p class="nm-code-heading">08 — Addestramento mediante retropropagazione e discesa del gradiente</p><pre class="nm-python-code" dir="ltr"><code>def train(Xn, y_train, eta=0.05, n_epochs=6000, seed=42):
-    rng = np.random.default_rng(seed)
-    # I pesi casuali piccoli rompono la simmetria tra neuroni;
-    # i bias iniziano da zero. La scala 0.1 è una scelta didattica.
-    W1 = 0.1 * rng.standard_normal((12, 2))
-    b1 = np.zeros(12)
-    W2 = 0.1 * rng.standard_normal(12)
-    b2 = 0.0
-    history = []
+<section class="nm-code-block" id="cod:treinamento"><p class="nm-code-heading">08 — Addestramento mediante retropropagazione e discesa del gradiente</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">train</span>(Xn, y_train, eta<span class="nm-py-operator">=</span><span class="nm-py-number">0.05</span>, n_epochs<span class="nm-py-operator">=</span><span class="nm-py-number">6000</span>, seed<span class="nm-py-operator">=</span><span class="nm-py-number">42</span>):
+    rng <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span>random<span class="nm-py-operator">.</span><span class="nm-py-function">default_rng</span>(seed)
+    <span class="nm-py-comment"># I pesi casuali piccoli rompono la simmetria tra neuroni;</span>
+    <span class="nm-py-comment"># i bias iniziano da zero. La scala 0.1 è una scelta didattica.</span>
+    W1 <span class="nm-py-operator">=</span> <span class="nm-py-number">0.1</span> <span class="nm-py-operator">*</span> rng<span class="nm-py-operator">.</span><span class="nm-py-function">standard_normal</span>((<span class="nm-py-number">12</span>, <span class="nm-py-number">2</span>))
+    b1 <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">zeros</span>(<span class="nm-py-number">12</span>)
+    W2 <span class="nm-py-operator">=</span> <span class="nm-py-number">0.1</span> <span class="nm-py-operator">*</span> rng<span class="nm-py-operator">.</span><span class="nm-py-function">standard_normal</span>(<span class="nm-py-number">12</span>)
+    b2 <span class="nm-py-operator">=</span> <span class="nm-py-number">0.0</span>
+    history <span class="nm-py-operator">=</span> []
 
-    for epoch in range(n_epochs):
-        # SGD: un aggiornamento per frutto, rimescolando a ogni epoca.
-        for i in rng.permutation(len(Xn)):
-            x, target = Xn[i], y_train[i]
+    <span class="nm-py-keyword">for</span> epoch <span class="nm-py-keyword">in</span> <span class="nm-py-builtin">range</span>(n_epochs):
+        <span class="nm-py-comment"># SGD: un aggiornamento per frutto, rimescolando a ogni epoca.</span>
+        <span class="nm-py-keyword">for</span> i <span class="nm-py-keyword">in</span> rng<span class="nm-py-operator">.</span><span class="nm-py-function">permutation</span>(<span class="nm-py-builtin">len</span>(Xn)):
+            x, target <span class="nm-py-operator">=</span> Xn[i], y_train[i]
 
-            # Passo in avanti: equazioni degli strati nascosto e di uscita.
-            z1 = W1 @ x + b1
-            h = relu(z1)
-            z2 = W2 @ h + b2
-            y_hat = sigmoid(z2)
+            <span class="nm-py-comment"># Passo in avanti: equazioni degli strati nascosto e di uscita.</span>
+            z1 <span class="nm-py-operator">=</span> W1 <span class="nm-py-operator">@</span> x <span class="nm-py-operator">+</span> b1
+            h <span class="nm-py-operator">=</span> <span class="nm-py-function">relu</span>(z1)
+            z2 <span class="nm-py-operator">=</span> W2 <span class="nm-py-operator">@</span> h <span class="nm-py-operator">+</span> b2
+            y_hat <span class="nm-py-operator">=</span> <span class="nm-py-function">sigmoid</span>(z2)
 
-            # Retropropagazione: delta2 = dE/dz2 (errore quadratico).
-            delta2 = (y_hat - target) * y_hat * (1 - y_hat)
-            dW2, db2 = delta2 * h, delta2
-            # delta1_j = delta2 * W2_j * ReLU'(z1_j).
-            delta1 = (delta2 * W2) * relu_derivative(z1)
-            dW1 = np.outer(delta1, x)
-            db1 = delta1
+            <span class="nm-py-comment"># Retropropagazione: delta2 = dE/dz2 (errore quadratico).</span>
+            delta2 <span class="nm-py-operator">=</span> (y_hat <span class="nm-py-operator">-</span> target) <span class="nm-py-operator">*</span> y_hat <span class="nm-py-operator">*</span> (<span class="nm-py-number">1</span> <span class="nm-py-operator">-</span> y_hat)
+            dW2, db2 <span class="nm-py-operator">=</span> delta2 <span class="nm-py-operator">*</span> h, delta2
+            <span class="nm-py-comment"># delta1_j = delta2 * W2_j * ReLU'(z1_j).</span>
+            delta1 <span class="nm-py-operator">=</span> (delta2 <span class="nm-py-operator">*</span> W2) <span class="nm-py-operator">*</span> <span class="nm-py-function">relu_derivative</span>(z1)
+            dW1 <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">outer</span>(delta1, x)
+            db1 <span class="nm-py-operator">=</span> delta1
 
-            # Discesa stocastica: theta &lt;- theta - eta*dE/dtheta.
-            # Tutti i gradienti usano i valori PRECEDENTI dei parametri.
-            W1 -= eta * dW1
-            b1 -= eta * db1
-            W2 -= eta * dW2
-            b2 -= eta * db2
+            <span class="nm-py-comment"># Discesa stocastica: theta &lt;- theta - eta*dE/dtheta.</span>
+            <span class="nm-py-comment"># Tutti i gradienti usano i valori PRECEDENTI dei parametri.</span>
+            W1 <span class="nm-py-operator">-=</span> eta <span class="nm-py-operator">*</span> dW1
+            b1 <span class="nm-py-operator">-=</span> eta <span class="nm-py-operator">*</span> db1
+            W2 <span class="nm-py-operator">-=</span> eta <span class="nm-py-operator">*</span> dW2
+            b2 <span class="nm-py-operator">-=</span> eta <span class="nm-py-operator">*</span> db2
 
-        # J: perdita media di addestramento alla fine di ogni epoca.
-        h_all = relu(Xn @ W1.T + b1)
-        y_pred = sigmoid(h_all @ W2 + b2)
-        history.append(np.mean(0.5 * (y_train - y_pred)**2))
+        <span class="nm-py-comment"># J: perdita media di addestramento alla fine di ogni epoca.</span>
+        h_all <span class="nm-py-operator">=</span> <span class="nm-py-function">relu</span>(Xn <span class="nm-py-operator">@</span> W1<span class="nm-py-operator">.</span>T <span class="nm-py-operator">+</span> b1)
+        y_pred <span class="nm-py-operator">=</span> <span class="nm-py-function">sigmoid</span>(h_all <span class="nm-py-operator">@</span> W2 <span class="nm-py-operator">+</span> b2)
+        history<span class="nm-py-operator">.</span><span class="nm-py-function">append</span>(np<span class="nm-py-operator">.</span><span class="nm-py-function">mean</span>(<span class="nm-py-number">0.5</span> <span class="nm-py-operator">*</span> (y_train <span class="nm-py-operator">-</span> y_pred)<span class="nm-py-operator">**</span><span class="nm-py-number">2</span>))
 
-    return W1, b1, W2, b2, np.array(history)
+    <span class="nm-py-keyword">return</span> W1, b1, W2, b2, np<span class="nm-py-operator">.</span><span class="nm-py-function">array</span>(history)
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:visualizacao"><p class="nm-code-heading">09 — Grafico della frontiera appresa</p><pre class="nm-python-code" dir="ltr"><code>def plot_results(X_train, y_train, X_test, y_test,
-                  mean, std, W1, b1, W2, b2, save_path=None):
-    # Livello y_hat=0.5: frontiera decisionale APPRESA.
-    masses = np.linspace(116, 214, 500)
-    diameters = np.linspace(6.0, 8.85, 500)
-    M, D = np.meshgrid(masses, diameters)
-    grid = np.column_stack([M.ravel(), D.ravel()])
-    P = predict(grid, mean, std, W1, b1, W2, b2).reshape(M.shape)
+<section class="nm-code-block" id="cod:visualizacao"><p class="nm-code-heading">09 — Grafico della frontiera appresa</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">def</span> <span class="nm-py-function">plot_results</span>(X_train, y_train, X_test, y_test,
+                  mean, std, W1, b1, W2, b2, save_path<span class="nm-py-operator">=</span><span class="nm-py-constant">None</span>):
+    <span class="nm-py-comment"># Livello y_hat=0.5: frontiera decisionale APPRESA.</span>
+    masses <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">linspace</span>(<span class="nm-py-number">116</span>, <span class="nm-py-number">214</span>, <span class="nm-py-number">500</span>)
+    diameters <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">linspace</span>(<span class="nm-py-number">6.0</span>, <span class="nm-py-number">8.85</span>, <span class="nm-py-number">500</span>)
+    M, D <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">meshgrid</span>(masses, diameters)
+    grid <span class="nm-py-operator">=</span> np<span class="nm-py-operator">.</span><span class="nm-py-function">column_stack</span>([M<span class="nm-py-operator">.</span><span class="nm-py-function">ravel</span>(), D<span class="nm-py-operator">.</span><span class="nm-py-function">ravel</span>()])
+    P <span class="nm-py-operator">=</span> <span class="nm-py-function">predict</span>(grid, mean, std, W1, b1, W2, b2)<span class="nm-py-operator">.</span><span class="nm-py-function">reshape</span>(M<span class="nm-py-operator">.</span>shape)
 
-    fig, ax = plt.subplots(figsize=(9.2, 6.3))
-    ax.contourf(M, D, P, levels=[0, 0.25, 0.50, 0.75, 1],
-                colors=['#f3e0cb', '#ecd5c4', '#dbe7cf', '#cde3bf'],
-                alpha=0.95)
-    ax.contour(M, D, P, levels=[0.5], colors=['#5a1a8a'],
-               linewidths=2.2)
+    fig, ax <span class="nm-py-operator">=</span> plt<span class="nm-py-operator">.</span><span class="nm-py-function">subplots</span>(figsize<span class="nm-py-operator">=</span>(<span class="nm-py-number">9.2</span>, <span class="nm-py-number">6.3</span>))
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">contourf</span>(M, D, P, levels<span class="nm-py-operator">=</span>[<span class="nm-py-number">0</span>, <span class="nm-py-number">0.25</span>, <span class="nm-py-number">0.50</span>, <span class="nm-py-number">0.75</span>, <span class="nm-py-number">1</span>],
+                colors<span class="nm-py-operator">=</span>[<span class="nm-py-string">'#f3e0cb'</span>, <span class="nm-py-string">'#ecd5c4'</span>, <span class="nm-py-string">'#dbe7cf'</span>, <span class="nm-py-string">'#cde3bf'</span>],
+                alpha<span class="nm-py-operator">=</span><span class="nm-py-number">0.95</span>)
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">contour</span>(M, D, P, levels<span class="nm-py-operator">=</span>[<span class="nm-py-number">0.5</span>], colors<span class="nm-py-operator">=</span>[<span class="nm-py-string">'#5a1a8a'</span>],
+               linewidths<span class="nm-py-operator">=</span><span class="nm-py-number">2.2</span>)
 
-    mask = y_train == 1.0
-    ax.scatter(X_train[mask, 0], X_train[mask, 1], marker='o',
-               s=48, facecolors='white', edgecolors='black', linewidths=1.1)
-    mask = y_train == 0.0
-    ax.scatter(X_train[mask, 0], X_train[mask, 1], marker='s',
-               s=48, facecolors='white', edgecolors='black', linewidths=1.1)
-    mask = y_test == 1.0
-    ax.scatter(X_test[mask, 0], X_test[mask, 1], marker='^',
-               s=92, color='#1f77b4')
-    mask = y_test == 0.0
-    ax.scatter(X_test[mask, 0], X_test[mask, 1], marker='x',
-               s=110, color='#ff7f0e', linewidths=2.0)
+    mask <span class="nm-py-operator">=</span> y_train <span class="nm-py-operator">==</span> <span class="nm-py-number">1.0</span>
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">scatter</span>(X_train[mask, <span class="nm-py-number">0</span>], X_train[mask, <span class="nm-py-number">1</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'o'</span>,
+               s<span class="nm-py-operator">=</span><span class="nm-py-number">48</span>, facecolors<span class="nm-py-operator">=</span><span class="nm-py-string">'white'</span>, edgecolors<span class="nm-py-operator">=</span><span class="nm-py-string">'black'</span>, linewidths<span class="nm-py-operator">=</span><span class="nm-py-number">1.1</span>)
+    mask <span class="nm-py-operator">=</span> y_train <span class="nm-py-operator">==</span> <span class="nm-py-number">0.0</span>
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">scatter</span>(X_train[mask, <span class="nm-py-number">0</span>], X_train[mask, <span class="nm-py-number">1</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'s'</span>,
+               s<span class="nm-py-operator">=</span><span class="nm-py-number">48</span>, facecolors<span class="nm-py-operator">=</span><span class="nm-py-string">'white'</span>, edgecolors<span class="nm-py-operator">=</span><span class="nm-py-string">'black'</span>, linewidths<span class="nm-py-operator">=</span><span class="nm-py-number">1.1</span>)
+    mask <span class="nm-py-operator">=</span> y_test <span class="nm-py-operator">==</span> <span class="nm-py-number">1.0</span>
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">scatter</span>(X_test[mask, <span class="nm-py-number">0</span>], X_test[mask, <span class="nm-py-number">1</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'^'</span>,
+               s<span class="nm-py-operator">=</span><span class="nm-py-number">92</span>, color<span class="nm-py-operator">=</span><span class="nm-py-string">'#1f77b4'</span>)
+    mask <span class="nm-py-operator">=</span> y_test <span class="nm-py-operator">==</span> <span class="nm-py-number">0.0</span>
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">scatter</span>(X_test[mask, <span class="nm-py-number">0</span>], X_test[mask, <span class="nm-py-number">1</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'x'</span>,
+               s<span class="nm-py-operator">=</span><span class="nm-py-number">110</span>, color<span class="nm-py-operator">=</span><span class="nm-py-string">'#ff7f0e'</span>, linewidths<span class="nm-py-operator">=</span><span class="nm-py-number">2.0</span>)
 
-    ax.set_xlabel('Massa (g)')
-    ax.set_ylabel('Diametro (cm)')
-    ax.set_title('Uscita della rete neurale dopo l’addestramento')
-    handles = [
-        Line2D([0], [0], marker='o', markersize=9, markerfacecolor='white',
-               markeredgecolor='black', linestyle='None',
-               label='Mela - addestramento'),
-        Line2D([0], [0], marker='s', markersize=9, markerfacecolor='white',
-               markeredgecolor='black', linestyle='None',
-               label='Arancia - addestramento'),
-        Line2D([0], [0], marker='^', markersize=9, color='#1f77b4',
-               linestyle='None', label='Mela - test'),
-        Line2D([0], [0], marker='x', markersize=10, color='#ff7f0e',
-               linestyle='None', label='Arancia - test'),
-        Line2D([0], [0], color='#5a1a8a', linewidth=2.2,
-               label='Frontiera appresa')
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">set_xlabel</span>(<span class="nm-py-string">'Massa (g)'</span>)
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">set_ylabel</span>(<span class="nm-py-string">'Diametro (cm)'</span>)
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">set_title</span>(<span class="nm-py-string">'Uscita della rete neurale dopo l’addestramento'</span>)
+    handles <span class="nm-py-operator">=</span> [
+        <span class="nm-py-function">Line2D</span>([<span class="nm-py-number">0</span>], [<span class="nm-py-number">0</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'o'</span>, markersize<span class="nm-py-operator">=</span><span class="nm-py-number">9</span>, markerfacecolor<span class="nm-py-operator">=</span><span class="nm-py-string">'white'</span>,
+               markeredgecolor<span class="nm-py-operator">=</span><span class="nm-py-string">'black'</span>, linestyle<span class="nm-py-operator">=</span><span class="nm-py-string">'None'</span>,
+               label<span class="nm-py-operator">=</span><span class="nm-py-string">'Mela - addestramento'</span>),
+        <span class="nm-py-function">Line2D</span>([<span class="nm-py-number">0</span>], [<span class="nm-py-number">0</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'s'</span>, markersize<span class="nm-py-operator">=</span><span class="nm-py-number">9</span>, markerfacecolor<span class="nm-py-operator">=</span><span class="nm-py-string">'white'</span>,
+               markeredgecolor<span class="nm-py-operator">=</span><span class="nm-py-string">'black'</span>, linestyle<span class="nm-py-operator">=</span><span class="nm-py-string">'None'</span>,
+               label<span class="nm-py-operator">=</span><span class="nm-py-string">'Arancia - addestramento'</span>),
+        <span class="nm-py-function">Line2D</span>([<span class="nm-py-number">0</span>], [<span class="nm-py-number">0</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'^'</span>, markersize<span class="nm-py-operator">=</span><span class="nm-py-number">9</span>, color<span class="nm-py-operator">=</span><span class="nm-py-string">'#1f77b4'</span>,
+               linestyle<span class="nm-py-operator">=</span><span class="nm-py-string">'None'</span>, label<span class="nm-py-operator">=</span><span class="nm-py-string">'Mela - test'</span>),
+        <span class="nm-py-function">Line2D</span>([<span class="nm-py-number">0</span>], [<span class="nm-py-number">0</span>], marker<span class="nm-py-operator">=</span><span class="nm-py-string">'x'</span>, markersize<span class="nm-py-operator">=</span><span class="nm-py-number">10</span>, color<span class="nm-py-operator">=</span><span class="nm-py-string">'#ff7f0e'</span>,
+               linestyle<span class="nm-py-operator">=</span><span class="nm-py-string">'None'</span>, label<span class="nm-py-operator">=</span><span class="nm-py-string">'Arancia - test'</span>),
+        <span class="nm-py-function">Line2D</span>([<span class="nm-py-number">0</span>], [<span class="nm-py-number">0</span>], color<span class="nm-py-operator">=</span><span class="nm-py-string">'#5a1a8a'</span>, linewidth<span class="nm-py-operator">=</span><span class="nm-py-number">2.2</span>,
+               label<span class="nm-py-operator">=</span><span class="nm-py-string">'Frontiera appresa'</span>)
     ]
-    ax.legend(handles=handles, loc='center left',
-              bbox_to_anchor=(1.02, 0.5), frameon=True)
-    fig.tight_layout()
-    if save_path:
-        fig.savefig(save_path, dpi=200, bbox_inches='tight')
-    return fig, ax
+    ax<span class="nm-py-operator">.</span><span class="nm-py-function">legend</span>(handles<span class="nm-py-operator">=</span>handles, loc<span class="nm-py-operator">=</span><span class="nm-py-string">'center left'</span>,
+              bbox_to_anchor<span class="nm-py-operator">=</span>(<span class="nm-py-number">1.02</span>, <span class="nm-py-number">0.5</span>), frameon<span class="nm-py-operator">=</span><span class="nm-py-constant">True</span>)
+    fig<span class="nm-py-operator">.</span><span class="nm-py-function">tight_layout</span>()
+    <span class="nm-py-keyword">if</span> save_path:
+        fig<span class="nm-py-operator">.</span><span class="nm-py-function">savefig</span>(save_path, dpi<span class="nm-py-operator">=</span><span class="nm-py-number">200</span>, bbox_inches<span class="nm-py-operator">=</span><span class="nm-py-string">'tight'</span>)
+    <span class="nm-py-keyword">return</span> fig, ax
 
 
 </code></pre></section>
-<section class="nm-code-block" id="cod:principal"><p class="nm-code-heading">10 — Esecuzione dell’esperimento</p><pre class="nm-python-code" dir="ltr"><code>if __name__ == '__main__':
-    X_train, y_train, X_test, y_test = construct_data()
-    mean, std = X_train.mean(axis=0), X_train.std(axis=0)
-    Xn = (X_train - mean) / std
-    W1, b1, W2, b2, history = train(Xn, y_train)
-    p_train = predict(X_train, mean, std, W1, b1, W2, b2)
-    p_test = predict(X_test, mean, std, W1, b1, W2, b2)
-    print('Perdita media finale:', history[-1])
-    print('Predizioni corrette (addestramento):', np.sum((p_train &gt;= 0.5) == y_train), '/64')
-    print('Predizioni corrette (test illustrativo):',
-          np.sum((p_test &gt;= 0.5) == y_test), '/8')
-    plot_results(X_train, y_train, X_test, y_test,
+<section class="nm-code-block" id="cod:principal"><p class="nm-code-heading">10 — Esecuzione dell’esperimento</p><pre class="nm-python-code" dir="ltr"><code><span class="nm-py-keyword">if</span> <span class="nm-py-builtin">__name__</span> <span class="nm-py-operator">==</span> <span class="nm-py-string">'__main__'</span>:
+    X_train, y_train, X_test, y_test <span class="nm-py-operator">=</span> <span class="nm-py-function">construct_data</span>()
+    mean, std <span class="nm-py-operator">=</span> X_train<span class="nm-py-operator">.</span><span class="nm-py-function">mean</span>(axis<span class="nm-py-operator">=</span><span class="nm-py-number">0</span>), X_train<span class="nm-py-operator">.</span><span class="nm-py-function">std</span>(axis<span class="nm-py-operator">=</span><span class="nm-py-number">0</span>)
+    Xn <span class="nm-py-operator">=</span> (X_train <span class="nm-py-operator">-</span> mean) <span class="nm-py-operator">/</span> std
+    W1, b1, W2, b2, history <span class="nm-py-operator">=</span> <span class="nm-py-function">train</span>(Xn, y_train)
+    p_train <span class="nm-py-operator">=</span> <span class="nm-py-function">predict</span>(X_train, mean, std, W1, b1, W2, b2)
+    p_test <span class="nm-py-operator">=</span> <span class="nm-py-function">predict</span>(X_test, mean, std, W1, b1, W2, b2)
+    <span class="nm-py-builtin">print</span>(<span class="nm-py-string">'Perdita media finale:'</span>, history[<span class="nm-py-operator">-</span><span class="nm-py-number">1</span>])
+    <span class="nm-py-builtin">print</span>(<span class="nm-py-string">'Predizioni corrette (addestramento):'</span>, np<span class="nm-py-operator">.</span><span class="nm-py-function">sum</span>((p_train <span class="nm-py-operator">&gt;=</span> <span class="nm-py-number">0.5</span>) <span class="nm-py-operator">==</span> y_train), <span class="nm-py-string">'/64'</span>)
+    <span class="nm-py-builtin">print</span>(<span class="nm-py-string">'Predizioni corrette (test illustrativo):'</span>,
+          np<span class="nm-py-operator">.</span><span class="nm-py-function">sum</span>((p_test <span class="nm-py-operator">&gt;=</span> <span class="nm-py-number">0.5</span>) <span class="nm-py-operator">==</span> y_test), <span class="nm-py-string">'/8'</span>)
+    <span class="nm-py-function">plot_results</span>(X_train, y_train, X_test, y_test,
                  mean, std, W1, b1, W2, b2)
-    plt.show()
+    plt<span class="nm-py-operator">.</span><span class="nm-py-function">show</span>()
 </code></pre></section>
 <p>La funzione <code>construct_data()</code> (Codice <a href="#cod:dados" target="_blank" rel="noopener noreferrer">6</a>) realizza esclusivamente la
 costruzione sintetica descritta nell’Appendice <a href="#appendix-synthetic-data" target="_blank" rel="noopener noreferrer">A</a>; la curva
