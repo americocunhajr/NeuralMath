@@ -1,0 +1,62 @@
+name: Website security validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '.github/scripts/validate_website_security.py'
+      - '.github/workflows/website-security.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '.github/scripts/validate_website_security.py'
+      - '.github/workflows/website-security.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/validate_website_security.py
+            /.github/workflows/website-security.yml
+            /docs/index.html
+            /docs/ar/index.html
+            /docs/bn/index.html
+            /docs/cs/index.html
+            /docs/de/index.html
+            /docs/el/index.html
+            /docs/es/index.html
+            /docs/fa/index.html
+            /docs/fr/index.html
+            /docs/hi/index.html
+            /docs/hu/index.html
+            /docs/id/index.html
+            /docs/it/index.html
+            /docs/ja/index.html
+            /docs/ko/index.html
+            /docs/nl/index.html
+            /docs/pl/index.html
+            /docs/pt/index.html
+            /docs/ro/index.html
+            /docs/ru/index.html
+            /docs/sv/index.html
+            /docs/tr/index.html
+            /docs/uk/index.html
+            /docs/ur/index.html
+            /docs/vi/index.html
+            /docs/zh/index.html
+      - name: Validate website security
+        run: python3 .github/scripts/validate_website_security.py
